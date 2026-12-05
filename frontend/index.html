@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District by Zomato - Pune Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <button class="btn d-xl-none me-2 p-1 border-0" id="mobileNavToggleBtn" style="font-size: 24px; color: var(--text-dark); background: transparent; line-height: 1;">☰</button>
+                <img src="https://publish.district.in/images/brand-logo.png" alt="District Logo" class="brand-logo nav-tab-link" data-panel="for-you-tab">
+                <div class="location-picker d-flex align-items-center gap-2 ms-3" id="openLocationBtn">
+                    <span style="color: var(--brand-purple); font-size: 18px;">📍</span>
+                    <div>
+                        <h6 id="displayCityText">Pune</h6>
+                        <p id="displayStateText">Maharashtra</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="d-none d-xl-flex align-items-center">
+                <div class="nav main-nav-pills gap-1">
+                    <button class="nav-pill-link nav-tab-link active" data-panel="for-you-tab">For you</button>
+                    <button class="nav-pill-link nav-tab-link" data-panel="dining-tab">Dining</button>
+                    <button class="nav-pill-link nav-tab-link" data-panel="movies-tab">Movies</button>
+                    <button class="nav-pill-link nav-tab-link" data-panel="events-tab">Events</button>
+                    <button class="nav-pill-link nav-tab-link" data-panel="stores-tab">Stores</button>
+                    <button class="nav-pill-link nav-tab-link" data-panel="activities-tab">Activities</button>
+                    <button class="nav-pill-link nav-tab-link" data-panel="play-tab">Play</button>
+                </div>
+            </nav>
+
+            <div class="d-flex align-items-center gap-3">
+                <span class="fs-5" style="cursor: pointer;" id="searchMockBtn">🔍</span>
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; cursor: pointer;" id="openLoginMenuBtn">
+                    <span id="headerProfileIconDefault">👤</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="modal-backdrop" id="locationSelectionBox">
+        <div class="modal-panel">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                <h5 class="fw-bold m-0">Select Location</h5>
+                <button class="btn-close" id="closeLocationBtn"></button>
+            </div>
+            <input type="text" class="form-control my-3 p-2" placeholder="Search city, area or locality" id="cityInputSearch">
+            <div class="fw-semibold my-3" id="runBrowserGeoAction" style="cursor: pointer; color: var(--brand-purple);">🔮 Use Current Location</div>
+            <p class="text-muted small fw-bold mt-4 mb-2">Popular Operational Cities</p>
+            <div class="scroll-row pb-3">
+                <div class="category-bubble city-select-option" data-city="Pune" data-state="Maharashtra">
+                    <img src="https://cdn-icons-png.flaticon.com/512/16025/16025176.png" alt="Pune"><span>Pune</span>
+                </div>
+                <div class="category-bubble city-select-option" data-city="Mumbai" data-state="Maharashtra">
+                    <img src="https://png.pngtree.com/illustration/20250625/ourmid/pngtree-in-the-style-of-urban-signage-image_490525.png" alt="Mumbai"><span>Mumbai</span>
+                </div>
+                <div class="category-bubble city-select-option" data-city="Delhi NCR" data-state="Delhi">
+                    <img src="https://as2.ftcdn.net/jpg/02/81/01/81/1000_F_281018144_TGyTvl2QFvPOzfZ38Rm2dZ2j2Y5Yk8X4.jpg" alt="Delhi"><span>Delhi NCR</span>
+                </div>
+                <div class="category-bubble city-select-option" data-city="Bengaluru" data-state="Karnataka">
+                    <img src="https://img.icons8.com/parakeet/96/palace.png" alt="Bengaluru"><span>Bengaluru</span>
+                </div>
+                <div class="category-bubble city-select-option" data-city="Goa" data-state="Goa India">
+                    <img src="https://img.magnific.com/premium-vector/tropical-island-sunset-silhouette-with-vector-design_665072-9097.jpg?semt=ais_hybrid&w=740&q=80" alt="Goa"><span>Goa</span>
+                </div>
+                <div class="category-bubble city-select-option" data-city="Hyderabad" data-state="Telangana">
+                    <img src="https://img.icons8.com/parakeet/96/mosque.png" alt="Hyderabad"><span>Hyderabad</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="accountLoginScreen">
+        <div class="login-card">
+            <div class="login-header-banner">
+                <button class="login-close-button" id="closeLoginMenuBtn">✕</button>
+                <h1 class="login-brand-title">district</h1>
+                <div class="login-brand-subtitle">by zomato</div>
+                <p class="login-header-copy">Experience the best in Dining, Movies, and Events.</p>
+            </div>
+            <div class="login-form-area">
+                <h4>Enter your mobile number</h4>
+                <p class="text-muted small">If you don't have an account yet, we'll create one for you</p>
+                <form id="mobileFormSubmit" novalidate>
+                    <div class="phone-input-group">
+                        <select class="country-code-select" id="phoneCodeSelect">
+                            <option value="+91">🇮🇳 +91</option>
+                            <option value="+1">🇺🇸 +1</option>
+                        </select>
+                        <input type="tel" class="phone-number-input" id="phoneNumberInput" placeholder="Enter mobile number" inputmode="numeric" maxlength="10" autocomplete="off">
+                    </div>
+                    <p class="phone-error-text" id="phoneErrorText"><span>⚠️</span><span id="phoneErrorMsg">Please enter a valid 10-digit mobile number</span></p>
+                    <p class="phone-helper-text" id="phoneHelperText">We'll send a 4-digit OTP to verify this number</p>
+                    <button type="submit" class="login-submit-button" id="loginSubmitBtn">Continue</button>
+                </form>
+                <div class="login-disclaimer">
+                    By continuing, you agree to our<br>
+                    <a href="#">Terms of Service</a> &nbsp;&bull;&nbsp; <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============== PROFILE DRAWER (shown after login, in place of the login modal) ============== -->
+    <div class="profile-drawer-backdrop" id="profileDrawerBackdrop">
+        <div class="profile-drawer-panel">
+            <div class="profile-drawer-header">
+                <button class="profile-drawer-back-button" id="closeProfileDrawerBtn">←</button>
+                <h4>Profile</h4>
+            </div>
+            <div class="profile-drawer-body">
+                <div class="profile-identity-row">
+                    <div class="profile-avatar-circle" id="profileDrawerAvatar">U</div>
+                    <div>
+                        <p class="profile-name" id="profileDrawerName">User</p>
+                        <p class="profile-phone" id="profileDrawerPhone">+91 9226689475</p>
+                    </div>
+                </div>
+
+                <div class="profile-menu-card">
+                    <div class="profile-menu-row" id="viewBookingsRow">
+                        <span class="profile-menu-row-label"><span class="profile-menu-icon">📋</span>View all bookings</span>
+                        <span class="profile-menu-arrow">›</span>
+                    </div>
+                </div>
+
+                <p class="profile-section-label">Support</p>
+                <div class="profile-menu-card">
+                    <div class="profile-menu-row" id="chatSupportRow">
+                        <span class="profile-menu-row-label"><span class="profile-menu-icon">💬</span>Chat with us</span>
+                        <span class="profile-menu-arrow">›</span>
+                    </div>
+                </div>
+
+                <p class="profile-section-label">More</p>
+                <div class="profile-menu-card">
+                    <div class="profile-menu-row" id="termsRow">
+                        <span class="profile-menu-row-label"><span class="profile-menu-icon">❓</span>Terms & Conditions</span>
+                        <span class="profile-menu-arrow">›</span>
+                    </div>
+                    <div class="profile-menu-row" id="privacyRow">
+                        <span class="profile-menu-row-label"><span class="profile-menu-icon">📄</span>Privacy Policy</span>
+                        <span class="profile-menu-arrow">›</span>
+                    </div>
+                </div>
+
+                <div class="profile-menu-card">
+                    <div class="profile-menu-row" id="logoutRow">
+                        <span class="profile-menu-row-label"><span class="profile-menu-icon">🚪</span>Log out</span>
+                        <span class="profile-menu-arrow">›</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============== MOBILE NAV DRAWER ============== -->
+    <div class="profile-drawer-backdrop drawer-left" id="mobileNavDrawerBackdrop" style="z-index: 1250;">
+        <div class="profile-drawer-panel" style="background: #ffffff;">
+            <div class="profile-drawer-header d-flex justify-content-between align-items-center">
+                <h4 class="m-0 fw-bold">Menu</h4>
+                <button class="profile-drawer-back-button" id="closeMobileNavDrawerBtn" style="font-size: 20px;">✕</button>
+            </div>
+            <div class="profile-drawer-body p-3">
+                <p class="profile-section-label">Categories</p>
+                <div class="list-group list-group-flush rounded-3 overflow-hidden border">
+                    <button class="list-group-item list-group-item-action mobile-nav-item active border-bottom" data-panel="for-you-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">✨ For you</button>
+                    <button class="list-group-item list-group-item-action mobile-nav-item border-bottom" data-panel="dining-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">🍽️ Dining</button>
+                    <button class="list-group-item list-group-item-action mobile-nav-item border-bottom" data-panel="movies-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">🎬 Movies</button>
+                    <button class="list-group-item list-group-item-action mobile-nav-item border-bottom" data-panel="events-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">🎟️ Events</button>
+                    <button class="list-group-item list-group-item-action mobile-nav-item border-bottom" data-panel="stores-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">🛍️ Stores</button>
+                    <button class="list-group-item list-group-item-action mobile-nav-item border-bottom" data-panel="activities-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">🎡 Activities</button>
+                    <button class="list-group-item list-group-item-action mobile-nav-item" data-panel="play-tab" style="font-size: 15px; font-weight: 500; padding: 14px 18px;">⚽ Play</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-screen" id="detailOverlay">
+        <div class="detail-header-bar">
+            <button class="detail-back-button" id="detailBackBtn">←</button>
+            <div>
+                <h5 id="detailTopTitle">Details</h5>
+                <div class="detail-header-subtitle" id="detailTopSub"></div>
+            </div>
+        </div>
+        <div class="detail-content" id="detailInner"></div>
+    </div>
+
+    <main class="container my-5">
+
+        <div id="for-you-tab" class="content-panel panel-visible">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold m-0">Top Hindi movies near you</h4>
+                <button class="btn btn-sm btn-link text-decoration-none nav-tab-link" data-panel="movies-tab" style="color:var(--brand-purple)">View All</button>
+            </div>
+            <div class="scroll-row mb-5">
+                <div class="movie-poster-card" data-movie-id="main-vaapas">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Main Vaapas Aaunga</h5><p>UA16+ | Hindi</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="haunted">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Haunted: Echoes of the Past</h5><p>A | Hindi</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="hai-jawani">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Hai Jawani Toh Ishq Hona Hai</h5><p>UA16+ | Hindi</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="cocktail2">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Cocktail 2</h5><p>A | Hindi</p></div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-3">Premium Amusement Parks</h4>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?q=80&w=400" alt="Park">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold m-0">Imagicaa Theme Park</h6>
+                            <p class="text-muted small mt-1 mb-0">Khopoli, Pune Highway</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400" alt="Park">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold m-0">Wet N Joy Water Park</h6>
+                            <p class="text-muted small mt-1 mb-0">Lonavala, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://media1.thrillophilia.com/filestore/r8thxhspjkybitbj4xoit7hzkysh_9999p2423.2423.111116130705.png" alt="Park">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold m-0">Krushnai Water World</h6>
+                            <p class="text-muted small mt-1 mb-0">Sinhagad Foothills, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://content3.jdmagicbox.com/comp/pune/j9/020pxx20.xx20.120927104332.y2j9/catalogue/rajgad-water-park-khed-shivapur-pune-swimming-pools-0p2mzyzn0g.jpg" alt="Park">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold m-0">Rajgad Water Park</h6>
+                            <p class="text-muted small mt-1 mb-0">Pune-Bangalore Highway</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dining-tab" class="content-panel">
+            <h3 class="fw-bold mb-1">Fine Dining & Microbreweries in Pune</h3>
+            <p class="text-muted mb-4">Book tables & secure curated dining rewards effortlessly.</p>
+            <div class="filter-chip-row mb-4">
+                <span class="filter-chip active">Koregaon Park</span>
+                <span class="filter-chip">Baner Outlets</span>
+                <span class="filter-chip">Viman Nagar</span>
+                <span class="filter-chip">Balewadi High Street</span>
+                <span class="filter-chip">Rooftops</span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=500" alt="Dining">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Toit Microbrewery</h5>
+                            <p class="text-muted small">Koregaon Park, Pune</p>
+                            <span class="badge bg-success">Flat 15% OFF Reservation Orders</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=500" alt="Dining">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Effingut Brewerkz</h5>
+                            <p class="text-muted small">Baner, Pune</p>
+                            <span class="badge bg-success">Flat 20% OFF Corporate Ledgers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=500" alt="Dining">
+                        <div class="card-body">
+                            <h5 class="fw-bold">The Sassy Spoon</h5>
+                            <p class="text-muted small">Koregaon Park, Pune</p>
+                            <span class="badge badge-accent" style="background-color: var(--brand-purple)">Complimentary Dessert Drop</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=500" alt="Dining">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Malaka Spice</h5>
+                            <p class="text-muted small">Koregaon Park, Pune</p>
+                            <span class="badge bg-success">Flat 10% OFF Ecosystem Balance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=500" alt="Dining">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Incognito Restaurant & Bar</h5>
+                            <p class="text-muted small">Viman Nagar, Pune</p>
+                            <span class="badge bg-success">Flat 15% OFF Reservation Checks</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?q=80&w=500" alt="Dining">
+                        <div class="card-body">
+                            <h5 class="fw-bold">George Restaurant</h5>
+                            <p class="text-muted small">Camp, Pune</p>
+                            <span class="badge bg-secondary">Legendary Persian Delicacies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="movies-tab" class="content-panel">
+            <!-- Banner carousel -->
+            <div class="hero-carousel" id="movieBannerCarousel"></div>
+
+            <h4 class="fw-bold mb-3">This Week's Releases</h4>
+            <div class="scroll-row mb-5">
+                <div class="movie-poster-card" data-movie-id="cocktail2">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Cocktail 2</h5><p>A | Hindi</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="colony">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Colony</h5><p>A | Korean</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="toystory5">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Toy Story 5</h5><p>U | English</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="chaali-din">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Chaali Din</h5><p>U | Punjabi</p></div>
+                </div>
+                <div class="movie-poster-card" data-movie-id="balan">
+                    <div class="poster-frame"><img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=400" alt="Movie"></div>
+                    <div class="movie-caption"><h5>Balan: The Boy</h5><p>UA16+ | Malayalam</p></div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-3">Only in Theatres</h4>
+            <div class="filter-chip-row mb-4">
+                <span class="filter-chip active">⚡ Filters</span>
+                <span class="filter-chip">English</span>
+                <span class="filter-chip">Hindi</span>
+                <span class="filter-chip">Marathi</span>
+                <span class="filter-chip">3D / IMAX</span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=400" alt="Cinema">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">PVR E-Square</h6>
+                            <p class="text-muted small m-0">University Road, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400" alt="Cinema">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Inox Amanora Town Centre</h6>
+                            <p class="text-muted small m-0">Hadapsar, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400" alt="Cinema">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Cinepolis Westend Mall</h6>
+                            <p class="text-muted small m-0">Aundh, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400" alt="Cinema">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">PVR Phoenix Marketcity</h6>
+                            <p class="text-muted small m-0">Viman Nagar, Pune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="events-tab" class="content-panel">
+            <div class="hero-carousel" id="eventBannerCarousel"></div>
+
+            <div class="scroll-row mb-5">
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/music.png" alt="Icon"><span>Music</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/2038/2038336.png" alt="Icon"><span>Nightlife</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/microphone.png" alt="Icon"><span>Comedy</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/trophy.png" alt="Icon"><span>Sports</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/1041/1041162.png" alt="Icon"><span>Performances</span></div>
+                <div class="category-bubble"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTFQ-0pzrux-x5vqtXmpLE5CeTzwAYqPif2g&s" alt="Icon"><span>Food & Drink</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/tent.png" alt="Icon"><span>Fests & Fairs</span></div>
+            </div>
+
+            <h4 class="fw-bold mb-3">Artists in your District</h4>
+            <div class="scroll-row mb-5">
+                <div class="artist-card"><div class="artist-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200" alt="Artist"></div><span>Papon</span></div>
+                <div class="artist-card"><div class="artist-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200" alt="Artist"></div><span>Kanha Kamboj</span></div>
+                <div class="artist-card"><div class="artist-photo"><img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=200" alt="Artist"></div><span>Niladri Kumaar</span></div>
+                <div class="artist-card"><div class="artist-photo"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200" alt="Artist"></div><span>Abi Sampa</span></div>
+                <div class="artist-card"><div class="artist-photo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200" alt="Artist"></div><span>Mukul Sharma</span></div>
+                <div class="artist-card"><div class="artist-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200" alt="Artist"></div><span>Nabeel Khan</span></div>
+            </div>
+
+            <h4 class="fw-bold mb-3">All Events in Pune</h4>
+            <div class="row g-4" id="eventGridContainer">
+                <!-- injected by JS from EVENTS data -->
+            </div>
+        </div>
+
+        <div id="stores-tab" class="content-panel">
+            <h4 class="fw-bold mb-3">Shop by Category</h4>
+            <div class="scroll-row mb-5">
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/shopping-bag.png" alt="Icon"><span>All Stores</span></div>
+                <div class="category-bubble"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiR1VgRuSZ79zdxg1_QwkuDem1GwaieMHZ9Q&s" alt="Icon"><span>Footwear</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/545/545485.png" alt="Icon"><span>Apparel</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/7695/7695930.png" alt="Icon"><span>Accessories</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/hair-dryer.png" alt="Icon"><span>Salon</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/10347/10347691.png" alt="Icon"><span>Jewellery</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/armchair.png" alt="Icon"><span>Furniture</span></div>
+                <div class="category-bubble"><img src="https://static.vecteezy.com/system/resources/previews/019/195/031/non_2x/stylist-beauty-icon-color-outline-vector.jpg" alt="Icon"><span>Beauty</span></div>
+            </div>
+
+            <h4 class="fw-bold mb-3">In Your District Stores</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 bg-white shadow-sm h-100">
+                        <h6 class="text-primary fw-bold small uppercase">End of season sale</h6>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Ranna Gill Boutique</span>
+                            <small class="text-muted">Phoenix Marketcity, Viman Nagar</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ Flat ₹700 OFF Ledger Coupons</span>
+                        </div>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Numero Uno</span>
+                            <small class="text-muted">FC Road Enterprise Hub, Pune</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ Flat ₹300 OFF Deals</span>
+                        </div>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">World of Watches</span>
+                            <small class="text-muted">Worldmark Complex, Pune</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ 10% OFF Up to ₹5,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 bg-white shadow-sm h-100">
+                        <h6 class="text-accent fw-bold small uppercase" style="color:var(--brand-purple)">Handpicked favourites</h6>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Toni & Guy Salon</span>
+                            <small class="text-muted">Koregaon Park Main Road, Pune</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ 25% OFF Up to ₹2,000</span>
+                        </div>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Truefitt & Hill</span>
+                            <small class="text-muted">Aundh Elite Complex, Pune</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ 5% OFF Up to ₹500</span>
+                        </div>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Giva Jewellery Hub</span>
+                            <small class="text-muted">Golf Course Road Area, Pune</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ ₹500 OFF Above ₹5,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded-4 bg-white shadow-sm h-100">
+                        <h6 class="text-dark fw-bold small uppercase">Street culture rack</h6>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Snitch Flagship Store</span>
+                            <small class="text-muted">JM Road Highstreet, Pune</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ Flat ₹300 OFF Ledger Checks</span>
+                        </div>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Limited Edt</span>
+                            <small class="text-muted">Westend Mall Corridor, Aundh</small>
+                            <span class="d-block text-success small fw-medium mt-1">🏷️ Flat ₹700 OFF Promo Nodes</span>
+                        </div>
+                        <div class="deal-row">
+                            <span class="fw-bold d-block">Culture Circle</span>
+                            <small class="text-muted">Ambience Hub Ext, Pune</small>
+                            <span class="d-block text-primary small fw-medium mt-1">💳 Bank Card Platform Benefits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activities-tab" class="content-panel">
+            <div class="hero-carousel" id="activityBannerCarousel"></div>
+
+            <h4 class="fw-bold mb-3">Explore Activities</h4>
+            <div class="scroll-row mb-5">
+                <div class="category-bubble"><img src="https://thumbs.dreamstime.com/b/kids-game-zone-logo-childish-playground-area-label-icon-banner-funny-kindergarten-poster-bright-color-liquid-shapes-children-428912376.jpg" alt="Icon"><span>Game Zones</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/carousel.png" alt="Icon"><span>Theme Parks</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.freepik.com/512/1321/1321018.png" alt="Icon"><span>Monuments</span></div>
+                <div class="category-bubble"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnigK4aP5WjWbZTLJtIU_l90drf33w0Eznvg&s" alt="Icon"><span>Water Parks</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/playground.png" alt="Icon"><span>Kids Play</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/7870/7870509.png" alt="Icon"><span>Workshops</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/museum.png" alt="Icon"><span>Museums</span></div>
+                <div class="category-bubble"><img src="https://static.vecteezy.com/system/resources/previews/026/111/542/non_2x/explore-mountain-adventure-color-icon-illustration-vector.jpg" alt="Icon"><span>Adventures</span></div>
+            </div>
+
+            <h4 class="fw-bold mb-3">All Activities around Pune</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card grid-item-card">
+                        <img src="https://static.toiimg.com/img/92863964/Master.jpg" alt="Activity">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Shaniwar Wada Heritage Walk</h6>
+                            <p class="text-muted small m-0">Shaniwar Peth, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=400" alt="Activity">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Pottery Workshop Weekend Drop</h6>
+                            <p class="text-muted small m-0">Kothrud Studios, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=400" alt="Activity">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Raja Dinkar Kelkar Museum</h6>
+                            <p class="text-muted small m-0">Shukrawar Peth, Pune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="play-tab" class="content-panel">
+            <div class="hero-carousel" id="playBannerCarousel"></div>
+
+            <h4 class="fw-bold mb-3">Explore Sports Arena Categories</h4>
+            <div class="scroll-row mb-5">
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/9722/9722482.png" alt="Icon"><span>Badminton</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/7413/7413349.png" alt="Icon"><span>Swimming</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/5588/5588946.png" alt="Icon"><span>Pickleball</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/177/177406.png" alt="Icon"><span>Turf Football</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/2160/2160153.png" alt="Icon"><span>Box Cricket</span></div>
+                <div class="category-bubble"><img src="https://cdn-icons-png.flaticon.com/512/2633/2633933.png" alt="Icon"><span>Tennis</span></div>
+                <div class="category-bubble"><img src="https://img.icons8.com/fluency/96/basketball.png" alt="Icon"><span>Basketball</span></div>
+            </div>
+
+            <h4 class="fw-bold mb-3">All Sports Venues in Pune</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card grid-item-card">
+                        <img src="https://img1.khelomore.com/venues/1962/coverphoto/1040x490/Untitled-design.jpg" alt="Sports">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">The Absolute Sports Turf</h6>
+                            <p class="text-muted small m-0">Balewadi, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=400" alt="Sports">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Smash Bounce Badminton Center</h6>
+                            <p class="text-muted small m-0">Kothrud, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card grid-item-card">
+                        <img src="https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?q=80&w=400" alt="Sports">
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Pickleball Arena Elite Clubs</h6>
+                            <p class="text-muted small m-0">Viman Nagar, Pune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container-fluid">
+            <div class="row align-items-start">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h2 class="m-0 text-white" style="font-weight: 800; letter-spacing: -1px; font-size: 32px;">district</h2>
+                    <div class="text-uppercase small fw-bold text-muted" style="letter-spacing: 2px; font-size: 10px; margin-top: -3px; color: #88888b !important;">by zomato</div>
+                </div>
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="row g-3">
+                        <div class="col-6 col-sm-3"><a href="#" class="footer-link">Terms & Conditions</a></div>
+                        <div class="col-6 col-sm-3"><a href="#" class="footer-link">Privacy Policy</a></div>
+                        <div class="col-6 col-sm-3"><a href="#" class="footer-link">Contact Us</a></div>
+                        <div class="col-6 col-sm-3"><a href="#" class="footer-link">List your events</a></div>
+                    </div>
+                </div>
+                <div class="col-md-3 footer-qr-block">
+                    <div class="qr-code-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.district.in" alt="App QR Link"></div>
+                    <div class="qr-caption">Scan to download the app</div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="row align-items-center">
+                <div class="col-md-9 mb-3 mb-md-0">
+                    <p class="footer-legal-copy m-0">By accessing this page, you confirm that you have read, understood, and agreed to our Terms of Service, Cookie Policy, Privacy Policy, and Content Guidelines. All rights reserved.</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-social-row">
+                        <a href="#" class="social-icon-link">💬</a>
+                        <a href="#" class="social-icon-link">📘</a>
+                        <a href="#" class="social-icon-link">📸</a>
+                        <a href="#" class="social-icon-link">🐦</a>
+                        <a href="#" class="social-icon-link">📺</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+{
+  "movies": [
+    {
+      "key": "main-vaapas",
+      "order": 0,
+      "title": "Main Vaapas Aaunga",
+      "year": 2026,
+      "cert": "UA16+",
+      "duration": "2h 12m",
+      "lang": "Hindi",
+      "genre": "Drama, Musical",
+      "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=500",
+      "desc": "A soulful journey of a musician chasing home, memory, and a promise made long ago on a departing train."
+    },
+    {
+      "key": "haunted",
+      "order": 1,
+      "title": "Haunted: Echoes of the Past",
+      "year": 2026,
+      "cert": "A",
+      "duration": "1h 58m",
+      "lang": "Hindi",
+      "genre": "Horror, Mystery",
+      "poster": "https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=500",
+      "desc": "A family unravels a decades-old curse buried inside the walls of their newly inherited haveli."
+    },
+    {
+      "key": "hai-jawani",
+      "order": 2,
+      "title": "Hai Jawani Toh Ishq Hona Hai",
+      "year": 2026,
+      "cert": "UA16+",
+      "duration": "2h 20m",
+      "lang": "Hindi",
+      "genre": "Romance, Comedy",
+      "poster": "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=500",
+      "desc": "Two rival wedding planners are forced to work the same big fat Indian wedding — chaos and sparks follow."
+    },
+    {
+      "key": "cocktail2",
+      "order": 3,
+      "title": "Cocktail 2",
+      "year": 2026,
+      "cert": "A",
+      "duration": "2h 15m",
+      "lang": "Hindi",
+      "genre": "Romance, Drama",
+      "poster": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=500",
+      "desc": "Old friendships are tested and new love is found on a sun-soaked getaway that changes three lives forever."
+    },
+    {
+      "key": "colony",
+      "order": 4,
+      "title": "Colony",
+      "year": 2026,
+      "cert": "A",
+      "duration": "2h 04m",
+      "lang": "Korean",
+      "genre": "Sci-Fi, Thriller",
+      "poster": "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=500",
+      "desc": "Survivors of a sealed underground colony discover the surface world they were told no longer exists."
+    },
+    {
+      "key": "toystory5",
+      "order": 5,
+      "title": "Toy Story 5",
+      "year": 2026,
+      "cert": "U",
+      "duration": "1h 47m",
+      "lang": "English",
+      "genre": "Animation, Family",
+      "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=500",
+      "desc": "Woody, Buzz and the gang face their biggest challenge yet — a new generation of digital toys."
+    },
+    {
+      "key": "chaali-din",
+      "order": 6,
+      "title": "Chaali Din",
+      "year": 2026,
+      "cert": "U",
+      "duration": "2h 02m",
+      "lang": "Punjabi",
+      "genre": "Comedy, Drama",
+      "poster": "https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=500",
+      "desc": "A village elder gives his feuding sons forty days to fix their differences — or lose the family farm."
+    },
+    {
+      "key": "balan",
+      "order": 7,
+      "title": "Balan: The Boy",
+      "year": 2026,
+      "cert": "UA16+",
+      "duration": "2h 09m",
+      "lang": "Malayalam",
+      "genre": "Drama, Fantasy",
+      "poster": "https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=500",
+      "desc": "A shy boy discovers he can speak to the forest around his village, and must protect it from being sold."
+    }
+  ],
+  "events": [
+    {
+      "key": "glamup",
+      "order": 0,
+      "title": "Flipkart Glam Up 2026",
+      "venue": "KP Ground, Pune",
+      "dateLabel": "Sat, 12 Jul, 6:00 PM",
+      "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800",
+      "price": 999,
+      "distance": "6.4 km away",
+      "about": "A dazzling evening of fashion, beauty pop-ups, and celebrity styling sessions bringing together the biggest names in Indian glam culture for one unforgettable night.",
+      "things": [
+        [
+          "🌐",
+          "Event will be in English, Hindi"
+        ],
+        [
+          "⏱️",
+          "Duration 4 Hours"
+        ],
+        [
+          "🎟️",
+          "Ticket needed for all ages"
+        ],
+        [
+          "ℹ️",
+          "Entry allowed for all ages"
+        ],
+        [
+          "🏟️",
+          "Layout Outdoor"
+        ],
+        [
+          "💺",
+          "Seating Standing only"
+        ]
+      ],
+      "tickets": [
+        {
+          "name": "General Entry",
+          "price": 999,
+          "desc": "Access to the main ground and all stalls."
+        },
+        {
+          "name": "Front Row Pass",
+          "price": 2499,
+          "desc": "Priority front-row viewing plus a welcome kit."
+        },
+        {
+          "name": "VIP Backstage",
+          "price": 4999,
+          "desc": "Meet & greet access, VIP lounge and premium seating."
+        }
+      ]
+    },
+    {
+      "key": "qawwali",
+      "order": 1,
+      "title": "Jashn-e-Qawwali Live Night",
+      "venue": "Mahalaxmi Lawns, Pune",
+      "dateLabel": "Sun, 20 Jul, 7:30 PM",
+      "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800",
+      "price": 799,
+      "distance": "8.1 km away",
+      "about": "An enchanting night of soul-stirring Qawwali performances by renowned artists, celebrating the timeless tradition of Sufi music under open skies.",
+      "things": [
+        [
+          "🌐",
+          "Event will be in Hindi, Urdu"
+        ],
+        [
+          "⏱️",
+          "Duration 3 Hours"
+        ],
+        [
+          "🎟️",
+          "Ticket needed for ages 10 and above"
+        ],
+        [
+          "ℹ️",
+          "Entry allowed for all ages"
+        ],
+        [
+          "🏟️",
+          "Layout Outdoor"
+        ],
+        [
+          "💺",
+          "Seating Cross-legged & chairs"
+        ]
+      ],
+      "tickets": [
+        {
+          "name": "General Lawn",
+          "price": 799,
+          "desc": "Open lawn seating on carpets."
+        },
+        {
+          "name": "Premium Chair Seating",
+          "price": 1599,
+          "desc": "Reserved chair seating closer to the stage."
+        }
+      ]
+    },
+    {
+      "key": "sunburn",
+      "order": 2,
+      "title": "Sunburn Arena Pune Drop",
+      "venue": "Osho Teerth Park Area, Pune",
+      "dateLabel": "Fri, 25 Jul, 8:00 PM",
+      "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800",
+      "price": 1499,
+      "distance": "5.2 km away",
+      "about": "India's biggest EDM festival brand returns with a high-energy night of world-class DJs, immersive visuals, and a massive dance floor.",
+      "things": [
+        [
+          "🌐",
+          "Event will be in English"
+        ],
+        [
+          "⏱️",
+          "Duration 5 Hours"
+        ],
+        [
+          "🎟️",
+          "Ticket needed for ages 18 and above"
+        ],
+        [
+          "ℹ️",
+          "Entry allowed for ages 18 and above"
+        ],
+        [
+          "🏟️",
+          "Layout Outdoor"
+        ],
+        [
+          "💺",
+          "Seating Standing only"
+        ]
+      ],
+      "tickets": [
+        {
+          "name": "General Admission",
+          "price": 1499,
+          "desc": "Entry to the main arena and dance floor."
+        },
+        {
+          "name": "Couple Pass",
+          "price": 2799,
+          "desc": "Entry for one male & one female guest."
+        },
+        {
+          "name": "VIP Deck",
+          "price": 5499,
+          "desc": "Elevated VIP viewing deck with dedicated bar."
+        }
+      ]
+    }
+  ],
+  "cinemas": [
+    {
+      "order": 0,
+      "name": "PVR E-Square",
+      "address": "University Road, Pune",
+      "distance": "1.2 km away",
+      "times": [
+        "11:00 AM",
+        "02:15 PM",
+        "05:30 PM",
+        "08:45 PM"
+      ]
+    },
+    {
+      "order": 1,
+      "name": "Inox Amanora Town Centre",
+      "address": "Hadapsar, Pune",
+      "distance": "4.6 km away",
+      "times": [
+        "12:00 PM",
+        "03:30 PM",
+        "07:00 PM",
+        "10:15 PM"
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Cinepolis Westend Mall",
+      "address": "Aundh, Pune",
+      "distance": "3.1 km away",
+      "times": [
+        "10:30 AM",
+        "01:45 PM",
+        "06:15 PM",
+        "09:30 PM"
+      ]
+    },
+    {
+      "order": 3,
+      "name": "PVR Phoenix Marketcity",
+      "address": "Viman Nagar, Pune",
+      "distance": "5.8 km away",
+      "times": [
+        "11:30 AM",
+        "02:45 PM",
+        "06:00 PM",
+        "09:15 PM"
+      ]
+    }
+  ],
+  "config": {
+    "seatCategories": [
+      {
+        "key": "silver",
+        "name": "Silver",
+        "sub": "Standard viewing, back rows",
+        "price": 180
+      },
+      {
+        "key": "gold",
+        "name": "Gold",
+        "sub": "Great view, center rows",
+        "price": 280
+      },
+      {
+        "key": "premium",
+        "name": "Premium Recliner",
+        "sub": "Extra legroom & recliner seats",
+        "price": 450
+      }
+    ],
+    "banner": {
+      "movies": [
+        {
+          "key": "main-vaapas",
+          "eyebrow": "UA16+ | Drama, Musical",
+          "kicker": "Now Showing"
+        },
+        {
+          "key": "hai-jawani",
+          "eyebrow": "UA16+ | Romance, Comedy",
+          "kicker": "Trending This Week"
+        },
+        {
+          "key": "cocktail2",
+          "eyebrow": "A | Romance, Drama",
+          "kicker": "New Release"
+        }
+      ],
+      "events": [
+        "glamup",
+        "qawwali",
+        "sunburn"
+      ],
+      "activities": [
+        {
+          "title": "ISKATE by Roseate",
+          "sub": "Fri, 3 Jul – Wed, 15 Jul, Multiple slots",
+          "venue": "ISKATE by Roseate, Gurugram",
+          "price": "₹1000 onwards",
+          "image": "https://images.unsplash.com/photo-1skate-placeholder?q=80&w=800"
+        }
+      ]
+    }
+  }
+}
